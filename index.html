@@ -54,6 +54,10 @@ body:not(.dedos) .solo{display:none}
 #acceso{position:fixed;left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:44px;padding:0;display:grid;place-items:center;visibility:hidden;opacity:.45}
 .listo #acceso{visibility:visible}
 #acceso:hover,#acceso:focus-visible{opacity:1}
+#deporte{position:fixed;right:max(20px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));visibility:hidden;border:2px solid var(--pelo)}
+.listo #deporte{visibility:visible}
+#deporte:hover{background:#eef0e88c}
+#deporte[aria-pressed=true]{background:var(--pelo);color:var(--claro);font-weight:700}
 #entrar{border:0;border-radius:10px;padding:22px;max-width:min(340px,90vw);background:var(--claro);color:var(--tinta)}
 #entrar::backdrop{background:#15251d80}
 #entrar h2,#dev h2{margin:0;font-size:17px}
@@ -91,6 +95,7 @@ body:not(.dedos) .solo{display:none}
  #poses::after{content:'';position:sticky;right:calc(-1*max(10px,env(safe-area-inset-left)));flex:none;width:36px;margin-left:-36px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--pelo))}
  #acceso,#dev{top:calc(56px + max(10px,env(safe-area-inset-top)));left:8px}
  #dev{width:min(270px,calc(100vw - 16px));max-height:46vh;overflow-y:auto}
+ #deporte{top:auto;right:8px;bottom:calc(112px + max(8px,env(safe-area-inset-bottom)));padding:0 12px;background:var(--fondo)}
  #pista{top:calc(60px + max(10px,env(safe-area-inset-top)))}
  #poses{left:0;right:0;transform:none;border-radius:0;bottom:0;padding:8px max(10px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
 }
@@ -105,9 +110,10 @@ body:not(.dedos) .solo{display:none}
 <nav class="barra" id="vistas" aria-label="Vistas"><button data-v="frente">Frente</button><button data-v="lado">Lado</button><button data-v="espalda">Espalda</button><button data-v="cara">Cara</button><button class="solo" data-v="manos">Manos</button><button class="solo" data-v="pies">Pies</button><button id="gira" aria-pressed="false">Girar</button></nav>
 <nav class="barra" id="gestos" aria-label="Gestos de la cara"><button data-g="">Seria</button><button data-g="Sonrisa">Sonreír</button><button data-g="Enojo">Enojarse</button><button data-g="Sorpresa">Sorprenderse</button></nav>
 <nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button><button data-a="Ejercicio">Ejercicio</button><button data-a="Dedos">Mover dedos</button></nav>
+<button id="deporte" hidden aria-pressed="false">Ropa deportiva</button>
 <button id="acceso" hidden aria-label="Acceso de desarrollador" title="Acceso de desarrollador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
 <p id="pista">Arrastra para girarla. Tócala y verás.</p>
 <noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
-<script src="pagina.js?v=423caf0769"></script>
+<script src="pagina.js?v=44911273fd"></script>
 </body>
 </html>
