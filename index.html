@@ -14,15 +14,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23124a35'/%3E%3Cpath d='M9 7h6.500a9 9 0 0 1 0 18H9z' fill='%23d3d8cb'/%3E%3C/svg%3E">
 <style>
-:root{--fondo:#d3d8cb;--pelo:#124a35;--tinta:#15251d;--venda:#7d1238;--claro:#eef0e8}
+@property --fondo{syntax:'<color>';inherits:true;initial-value:#d3d8cb}
+@property --letra{syntax:'<color>';inherits:true;initial-value:#b0bfb0}
+html[data-gesto=Sonrisa]{--fondo:#f0c766;--letra:#dfa92f}
+html[data-gesto=Enojo]{--fondo:#d8707f;--letra:#b8485d}
+html[data-gesto=Sorpresa]{--fondo:#c3abec;--letra:#a486dd}
+:root{transition:--fondo .6s,--letra .6s;--pelo:#124a35;--tinta:#15251d;--venda:#7d1238;--claro:#eef0e8}
+html:not([data-gesto]),html[data-gesto='']{--fondo:#d3d8cb;--letra:#b0bfb0}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--fondo);color:var(--tinta);font:500 16px/1.3 system-ui,"Segoe UI",Roboto,sans-serif}
 [hidden]{display:none!important}
-h1{position:fixed;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:27vh;font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Roboto Condensed",sans-serif-condensed,sans-serif;font-weight:900;font-size:min(29vw,74vh);line-height:.8;color:var(--pelo);opacity:.16;user-select:none;pointer-events:none;padding-bottom:6vh}
+h1{position:fixed;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:27vh;font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Roboto Condensed",sans-serif-condensed,sans-serif;font-weight:900;font-size:min(25vw,78vh);line-height:.8;color:var(--letra);user-select:none;pointer-events:none;padding-bottom:6vh}
 #escena{position:fixed;inset:0;opacity:0;transition:opacity .5s}
 .listo #escena{opacity:1}
 canvas{display:block;touch-action:none;cursor:grab}
+canvas.toca{cursor:pointer}
 canvas:active{cursor:grabbing}
+#pista{position:fixed;left:50%;top:max(22px,env(safe-area-inset-top));transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:6px;background:var(--fondo);font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.listo #pista{opacity:1}
+.listo #pista.fuera{opacity:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 16px;border-radius:6px;white-space:nowrap;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--venda);outline-offset:2px}
 .barra{position:fixed;display:flex;visibility:hidden}
@@ -49,12 +59,14 @@ button:focus-visible{outline:3px solid var(--venda);outline-offset:2px}
  h1{font-size:31vw;gap:44vw;padding-bottom:18vh}
  #vistas{top:max(10px,env(safe-area-inset-top));right:0;left:0;transform:none;flex-direction:row;justify-content:center;gap:0}
  #vistas button{padding:0 12px;border-right:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
- #gestos{top:auto;bottom:calc(52px + max(8px,env(safe-area-inset-bottom)));left:0;right:0;transform:none;flex-direction:row;justify-content:center;gap:0;background:#d3d8cbeb}
+ #gestos{top:auto;bottom:calc(52px + max(8px,env(safe-area-inset-bottom)));left:0;right:0;transform:none;flex-direction:row;justify-content:center;gap:0;background:var(--fondo)}
  #gestos button{padding:0 11px;border-left:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+ #poses::after{content:'';position:sticky;right:calc(-1*max(10px,env(safe-area-inset-left)));flex:none;width:36px;margin-left:-36px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--pelo))}
+ #pista{top:calc(60px + max(10px,env(safe-area-inset-top)))}
  #poses{left:0;right:0;transform:none;border-radius:0;bottom:0;padding:8px max(10px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
 }
-@media (max-height:460px){#vistas button,#gestos button{min-height:38px}#poses{bottom:8px}}
-@media (prefers-reduced-motion:reduce){#escena{transition:none}}
+@media (max-height:460px){#vistas button,#gestos button{min-height:38px}#poses{bottom:8px}#pista{display:none}}
+@media (prefers-reduced-motion:reduce){#escena,#pista,:root{transition:none}}
 </style>
 </head>
 <body>
@@ -64,7 +76,8 @@ button:focus-visible{outline:3px solid var(--venda);outline-offset:2px}
 <nav class="barra" id="vistas" aria-label="Vistas"><button data-v="frente">Frente</button><button data-v="lado">Lado</button><button data-v="espalda">Espalda</button><button data-v="cara">Cara</button><button id="gira" aria-pressed="false">Girar</button></nav>
 <nav class="barra" id="gestos" aria-label="Gestos de la cara"><button data-g="">Seria</button><button data-g="Sonrisa">Sonreír</button><button data-g="Enojo">Enojarse</button><button data-g="Sorpresa">Sorprenderse</button></nav>
 <nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button></nav>
+<p id="pista">Arrastra para girarla. Tócala y verás.</p>
 <noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
-<script src="pagina.js?v=d3feb10ace"></script>
+<script src="pagina.js?v=b17e345a56"></script>
 </body>
 </html>
