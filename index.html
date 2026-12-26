@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dise 3D</title>
+<meta name="description" content="Conoce a Dise en 3D: gírala, acércate y mírala caminar, correr y saltar.">
+<meta name="theme-color" content="#d3d8cb">
+<meta property="og:title" content="Dise 3D">
+<meta property="og:description" content="Gírala, acércate y mírala caminar, correr y saltar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandovaljon.github.io/dise-3d/">
+<meta property="og:image" content="https://sandovaljon.github.io/dise-3d/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23124a35'/%3E%3Cpath d='M9 7h6.500a9 9 0 0 1 0 18H9z' fill='%23d3d8cb'/%3E%3C/svg%3E">
+<style>
+:root{--fondo:#d3d8cb;--pelo:#124a35;--tinta:#15251d;--venda:#7d1238;--claro:#eef0e8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--fondo);color:var(--tinta);font:500 16px/1.3 system-ui,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+h1{position:fixed;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:27vh;font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Roboto Condensed",sans-serif-condensed,sans-serif;font-weight:900;font-size:min(29vw,74vh);line-height:.8;color:var(--pelo);opacity:.16;user-select:none;pointer-events:none;padding-bottom:6vh}
+#escena{position:fixed;inset:0;opacity:0;transition:opacity .5s}
+.listo #escena{opacity:1}
+canvas{display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 16px;border-radius:6px;white-space:nowrap;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--venda);outline-offset:2px}
+.barra{position:fixed;display:flex;visibility:hidden}
+.listo .barra{visibility:visible}
+#vistas{top:50%;right:max(20px,env(safe-area-inset-right));transform:translateY(-50%);flex-direction:column;gap:4px}
+#vistas button{text-align:right;border-right:3px solid transparent;border-radius:6px 0 0 6px}
+#vistas button:hover{background:#eef0e88c}
+#vistas button[aria-pressed=true]{border-color:var(--pelo);font-weight:700}
+#poses{left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:100%;gap:2px;padding:5px;background:var(--pelo);color:var(--claro);border-radius:10px;overflow-x:auto;scrollbar-width:none}
+#poses::-webkit-scrollbar{display:none}
+#poses button:hover{background:#ffffff1f}
+#poses button[aria-pressed=true]{background:var(--venda);color:#fff}
+#poses button:focus-visible{outline-color:#fff;outline-offset:-3px}
+#carga{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}
+#carga i{display:block;width:min(260px,60vw);height:4px;background:#124a3533;border-radius:2px;overflow:hidden}
+#barra{display:block;height:100%;background:var(--venda);transform:scaleX(0);transform-origin:left}
+#carga.error i{display:none}
+#otra{background:var(--pelo);color:var(--claro)}
+@media (max-width:760px){
+ h1{font-size:31vw;gap:44vw;padding-bottom:18vh}
+ #vistas{top:max(10px,env(safe-area-inset-top));right:0;left:0;transform:none;flex-direction:row;justify-content:center;gap:0}
+ #vistas button{padding:0 12px;border-right:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+ #poses{left:0;right:0;transform:none;border-radius:0;bottom:0;padding:8px max(10px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
+}
+@media (max-height:460px){#vistas button{min-height:38px}#poses{bottom:8px}}
+@media (prefers-reduced-motion:reduce){#escena{transition:none}}
+</style>
+</head>
+<body>
+<h1 aria-label="Dise"><span aria-hidden="true">DI</span><span aria-hidden="true">SE</span></h1>
+<div id="escena"></div>
+<div id="carga" role="status"><i><span id="barra"></span></i><span id="estado">Cargando</span><button id="otra" hidden>Reintentar</button></div>
+<nav class="barra" id="vistas" aria-label="Vistas"><button data-v="frente">Frente</button><button data-v="lado">Lado</button><button data-v="espalda">Espalda</button><button data-v="cara">Cara</button><button id="gira" aria-pressed="false">Girar</button></nav>
+<nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button></nav>
+<noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
+<script src="pagina.js?v=7c0ace8f1d"></script>
+</body>
+</html>
