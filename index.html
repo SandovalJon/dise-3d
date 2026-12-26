@@ -70,6 +70,7 @@ body:not(.dedos) .solo{display:none}
 #dev{position:fixed;left:max(20px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:290px;padding:14px;border-radius:10px;background:#eef0e8f2;font-size:14px;display:grid;gap:8px;z-index:2}
 #dev h2 button{width:100%;min-height:36px;padding:0;display:flex;justify-content:space-between;align-items:center;font-weight:700}
 #dev h2 button::after{content:'–';font-size:20px;padding-right:4px}
+#dev h2 span{margin:0 12px 0 auto;font-size:14px;font-weight:500}
 #dev.plegado h2 button::after{content:'+'}
 #dev.plegado>:not(h2){display:none}
 #dev p{margin:0;font-variant-numeric:tabular-nums}
@@ -98,6 +99,7 @@ body:not(.dedos) .solo{display:none}
  #acceso,#dev{top:calc(56px + max(10px,env(safe-area-inset-top)));left:8px}
  #dev{width:min(270px,calc(100vw - 16px));max-height:46vh;overflow-y:auto}
  #deporte{top:auto;right:8px;bottom:calc(112px + max(8px,env(safe-area-inset-bottom)));padding:0 12px;background:var(--fondo)}
+ #dev h2 span{display:none}
  #version{left:12px;top:auto;bottom:calc(112px + max(8px,env(safe-area-inset-bottom)))}
  #pista{top:calc(60px + max(10px,env(safe-area-inset-top)))}
  #poses{left:0;right:0;transform:none;border-radius:0;bottom:0;padding:8px max(10px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
@@ -115,9 +117,9 @@ body:not(.dedos) .solo{display:none}
 <nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button><button data-a="Ejercicio">Ejercicio</button><button data-a="Dedos">Mover dedos</button></nav>
 <button id="deporte" hidden aria-pressed="false">Ropa deportiva</button>
 <button id="acceso" hidden aria-label="Acceso de desarrollador" title="Acceso de desarrollador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-<p id="version">Versión 18</p>
+<p id="version">Versión 19</p>
 <p id="pista">Arrastra para girarla. Tócala y verás.</p>
 <noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
-<script src="pagina.js?v=44840ffac1"></script>
+<script src="pagina.js?v=260e417e72"></script>
 </body>
 </html>
