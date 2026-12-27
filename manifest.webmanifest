@@ -1,0 +1,18 @@
+{
+  "id": "/dise-3d/",
+  "name": "Dise 3D",
+  "short_name": "Dise 3D",
+  "description": "Conoce a Dise en 3D: gírala, acércate y mírala correr, saltar y sonreír.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d3d8cb",
+  "theme_color": "#d3d8cb",
+  "icons": [
+    {"src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icono-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [{"name": "Jugar en el jardín", "url": "juego.html"}]
+}

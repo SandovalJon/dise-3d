@@ -13,6 +13,9 @@
 <meta property="og:image" content="https://sandovaljon.github.io/dise-3d/portada.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23124a35'/%3E%3Cpath d='M9 7h6.500a9 9 0 0 1 0 18H9z' fill='%23d3d8cb'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Dise 3D">
 <style>
 @property --fondo{syntax:'<color>';inherits:true;initial-value:#d3d8cb}
 @property --letra{syntax:'<color>';inherits:true;initial-value:#b0bfb0}
@@ -63,6 +66,11 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 #extras button[aria-pressed=true]{background:var(--pelo);color:var(--claro);font-weight:700}
 #version{position:fixed;left:calc(max(20px,env(safe-area-inset-left)) + 48px);top:max(16px,env(safe-area-inset-top));margin:0;font-size:14px;line-height:44px;white-space:nowrap;pointer-events:none;visibility:hidden}
 .listo #version{visibility:visible}
+#como{border:0;border-radius:10px;padding:22px;max-width:min(340px,90vw);background:var(--claro);color:var(--tinta)}
+#como::backdrop{background:#15251d80}
+#como h2{margin:0;font-size:17px}
+#como p{margin:8px 0 18px}
+#como button{background:var(--pelo);color:var(--claro)}
 #entrar{border:0;border-radius:10px;padding:22px;max-width:min(340px,90vw);background:var(--claro);color:var(--tinta)}
 #entrar::backdrop{background:#15251d80}
 #entrar h2,#dev h2{margin:0;font-size:17px}
@@ -90,26 +98,41 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 @media (min-width:761px){body:has(#dev) #gestos{left:330px}}
 @media (min-width:761px) and (min-height:680px){body:has(#dev) #gestos{left:max(20px,env(safe-area-inset-left));top:405px;transform:none}}
 #dev{max-height:calc(100vh - 32px);overflow-y:auto}
-@media (max-width:760px){
- h1{font-size:31vw;gap:44vw;padding-bottom:18vh}
+@media (max-width:760px) and (min-height:461px){
+ h1{font-size:23vw;gap:0;justify-content:space-between;align-items:flex-start;padding:max(13vh,112px) 3vw 0}
  #vistas{top:max(10px,env(safe-area-inset-top));right:0;left:0;transform:none;flex-direction:row;justify-content:center;gap:0}
  #vistas{background:var(--fondo);top:0!important;padding-top:max(10px,env(safe-area-inset-top))}
  .dedos #vistas [data-v=lado],.dedos #vistas [data-v=espalda]{display:none}
- #vistas button{padding:0 12px;border-right:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
- #gestos{top:auto;bottom:calc(52px + max(8px,env(safe-area-inset-bottom)));left:0;right:0;transform:none;flex-direction:row;justify-content:center;gap:0;background:var(--fondo)}
- #gestos button{padding:0 11px;border-left:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
- #poses::after{content:'';position:sticky;right:calc(-1*max(10px,env(safe-area-inset-left)));flex:none;width:36px;margin-left:-36px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--pelo))}
+ #vistas button,#gestos button,#extras button,#extras a{font-size:clamp(13px,4.2vw,16px)}
+ #vistas button{padding:0 min(12px,3.1vw);border-right:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+ #gestos{top:auto;bottom:calc(98px + max(8px,env(safe-area-inset-bottom)));left:0;right:0;transform:none;flex-direction:row;justify-content:center;gap:0;background:var(--fondo)}
+ #gestos button{padding:0 min(11px,2.8vw);border-left:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
  #acceso,#dev{top:calc(56px + max(10px,env(safe-area-inset-top)));left:8px}
  #dev{width:min(270px,calc(100vw - 16px));max-height:46vh;overflow-y:auto}
- #extras{top:auto;right:8px;bottom:calc(112px + max(8px,env(safe-area-inset-bottom)));flex-direction:row-reverse;gap:6px}
+ #extras{top:auto;right:8px;bottom:calc(150px + max(8px,env(safe-area-inset-bottom)));flex-direction:row-reverse;gap:6px}
  #extras button:not([aria-pressed=true]){background:var(--fondo)}
  #extras button,#extras a{padding:0 12px}
  #dev h2 span{display:none}
- #version{left:12px;top:auto;bottom:calc(112px + max(8px,env(safe-area-inset-bottom)))}
+ #dev.plegado{width:128px;padding:4px 8px}
+ #dev.plegado h2 button{font-size:13px}
+ body:has(#dev) #version{left:18px;top:calc(110px + max(10px,env(safe-area-inset-top)))}
+ #instalar{position:fixed;right:8px;top:calc(56px + max(10px,env(safe-area-inset-top)))}
+ #version{left:54px;top:calc(56px + max(10px,env(safe-area-inset-top)))}
  #pista{top:calc(60px + max(10px,env(safe-area-inset-top)))}
- #poses{left:0;right:0;transform:none;border-radius:0;bottom:0;padding:8px max(10px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
+ #poses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;transform:none;border-radius:0;bottom:0;gap:2px;padding:6px max(4px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+ #poses button{padding:0 2px;font-size:clamp(12px,3.7vw,16px);line-height:1.1;white-space:normal}
 }
-@media (max-height:460px){#vistas button,#gestos button{min-height:38px}#poses{bottom:8px}#pista{display:none}}
+@media (max-height:460px){  /* celular acostado */
+ #vistas button,#gestos button{min-height:38px}
+ #vistas,#gestos{top:58px;transform:none;gap:0}
+ #poses{bottom:8px}
+ #poses button{padding:0 min(9px,1.1vw);font-size:clamp(13px,1.75vw,14px)}
+ #extras{top:8px;flex-direction:row-reverse;gap:6px}
+ #extras button,#extras a{padding:0 9px;font-size:14px}
+ #acceso,#version{top:8px}
+ #dev{top:8px;max-height:calc(100vh - 78px)}
+ #pista{display:none}
+}
 @media (prefers-reduced-motion:reduce){#escena,#pista,:root{transition:none}}
 </style>
 </head>
@@ -120,11 +143,12 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 <nav class="barra" id="vistas" aria-label="Vistas"><button data-v="frente">Frente</button><button data-v="lado">Lado</button><button data-v="espalda">Espalda</button><button data-v="cara">Cara</button><button class="solo" data-v="manos">Manos</button><button class="solo" data-v="pies">Pies</button><button id="gira" aria-pressed="false">Girar</button></nav>
 <nav class="barra" id="gestos" aria-label="Gestos de la cara"><button data-g="">Seria</button><button data-g="Sonrisa">Sonreír</button><button data-g="Enojo">Enojarse</button><button data-g="Sorpresa">Sorprenderse</button></nav>
 <nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button><button data-a="Ejercicio">Ejercicio</button><button data-a="Dedos">Mover dedos</button></nav>
-<div id="extras"><a href="juego.html">Jugar</a><button id="deporte" hidden aria-pressed="false">Ropa deportiva</button><button id="agua" hidden aria-pressed="false">Agua</button></div>
+<div id="extras"><a href="juego.html">Jugar</a><button id="deporte" hidden aria-pressed="false">Ropa deportiva</button><button id="agua" hidden aria-pressed="false">Agua</button><button id="instalar" hidden>Instalar</button></div>
+<dialog id="como" aria-labelledby="como-t"><h2 id="como-t">Instalar en tu iPhone o iPad</h2><p>Toca el botón Compartir del navegador y elige «Añadir a pantalla de inicio».</p><form method="dialog"><button>Entendido</button></form></dialog>
 <button id="acceso" hidden aria-label="Acceso de desarrollador" title="Acceso de desarrollador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-<p id="version">Versión 36</p>
+<p id="version">Versión 37</p>
 <p id="pista">Arrastra para girarla. Tócala y verás.</p>
 <noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
-<script src="pagina.js?v=85bebbc399"></script>
+<script src="pagina.js?v=af85afdb28"></script>
 </body>
 </html>
