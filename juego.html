@@ -28,6 +28,7 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 #izq,#der{position:fixed;top:max(16px,env(safe-area-inset-top));display:flex;gap:8px}
 #izq{left:max(16px,env(safe-area-inset-left))}
 #der{right:max(16px,env(safe-area-inset-right))}
+#sonido{width:44px;padding:0;visibility:inherit}
 #marcador{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:14px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--pelo);color:var(--claro);font-variant-numeric:tabular-nums;white-space:nowrap}
 #marcador svg{width:20px;height:20px;fill:#f0668f;flex:none;margin-right:-6px}
 #cuenta{font-weight:700;font-size:18px;display:inline-block}
@@ -62,13 +63,13 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 <div id="carga" role="status"><i><span id="barra"></span></i><span id="estado">Cargando</span><button id="otra" hidden>Reintentar</button></div>
 <div id="izq" class="hud"><a class="boton" href="./">Volver</a></div>
 <div id="marcador" class="hud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 11.500 2 7.800 2 4.800 4.300 3 6.800 3 9 3 11 4.300 12 6.500 13 4.300 15 3 17.200 3 19.700 3 22 4.800 22 7.800 22 11.500 19 15 12 21z"/></svg><span id="cuenta" aria-live="polite" aria-label="Corazones">0 de 10</span><span id="tiempo">0:00</span><span id="mejor"></span></div>
-<div id="der" class="hud"><button id="deporte" aria-pressed="false">Ropa deportiva</button></div>
+<div id="der" class="hud"><button id="sonido" hidden></button><button id="deporte" aria-pressed="false">Ropa deportiva</button></div>
 <p id="pista" class="hud"><span class="tecla">Encuentra los diez corazones. Muévete con WASD o las flechas, corre con Mayús y salta con Espacio. Arrastra para mirar.</span><span class="dedo">Encuentra los diez corazones. Mueve el círculo para andar; al borde, corre. Arrastra para mirar.</span></p>
 <button id="sentar" class="hud" hidden>Sentarse</button>
 <div id="palo" class="hud tactil" aria-hidden="true"><i></i></div>
 <button id="saltar" class="hud tactil">Saltar</button>
 <dialog id="fin" aria-labelledby="titulo"><h2 id="titulo">¡Los diez corazones!</h2><p id="resultado"></p><div><button id="otravez" class="fuerte">Jugar otra vez</button><a class="boton" href="./">Volver</a></div></dialog>
 <noscript>Este juego necesita JavaScript.</noscript>
-<script src="juego.js?v=d44051b77e"></script>
+<script src="juego.js?v=3b875c2d29"></script>
 </body>
 </html>
