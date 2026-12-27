@@ -40,7 +40,7 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 #pista{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:10px 16px;border-radius:8px;background:#eef0e8f2;text-align:center;width:max-content;max-width:min(560px,92vw);pointer-events:none;transition:opacity .4s}
 #pista.fuera{opacity:0}
 #sentar{position:fixed;left:50%;bottom:max(92px,calc(env(safe-area-inset-bottom) + 92px));transform:translateX(-50%)}
-.tactil{display:none}
+.tactil,.dedo{display:none}
 #palo{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:max(30px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:#124a3538;border:2px solid #eef0e8b0;box-shadow:0 0 0 2px #124a3566;touch-action:none;place-items:center}
 #palo i{width:56px;height:56px;border-radius:50%;background:var(--pelo);border:2px solid #eef0e8b0;pointer-events:none}
 #saltar{position:fixed;right:max(26px,env(safe-area-inset-right));bottom:max(48px,env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;padding:0;font-weight:700;touch-action:none}
@@ -53,8 +53,7 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 #fin h2{margin:0;font-size:22px}
 #fin p{margin:8px 0 20px}
 #fin div{display:flex;flex-wrap:wrap;gap:8px}
-@media (pointer:coarse){.tactil{display:grid}.tecla{display:none}#pista{bottom:max(176px,calc(env(safe-area-inset-bottom) + 176px));font-size:14px}#sentar{bottom:max(56px,calc(env(safe-area-inset-bottom) + 40px))}}
-@media (pointer:fine){.dedo{display:none}}
+@media (pointer:coarse){.tactil{display:grid}.dedo{display:inline}.tecla{display:none}#pista{bottom:max(176px,calc(env(safe-area-inset-bottom) + 176px));font-size:14px}#sentar{bottom:max(56px,calc(env(safe-area-inset-bottom) + 40px))}}
 #niveles{border:0;border-radius:12px;padding:22px;width:min(340px,90vw);background:var(--claro);color:var(--tinta)}
 #niveles::backdrop{background:#15251d66}
 #niveles h2{margin:0 0 14px;font-size:20px}
@@ -82,6 +81,6 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 <dialog id="fin" aria-labelledby="titulo"><h2 id="titulo">¡Los diez corazones!</h2><p id="resultado"></p><div><button id="siguiente" class="fuerte">Siguiente nivel</button><button id="otravez">Jugar otra vez</button><a class="boton" href="./">Volver</a></div></dialog>
 <dialog id="niveles" aria-labelledby="t-niveles"><h2 id="t-niveles">Elige un nivel</h2><div id="lista"></div><form method="dialog"><button>Seguir jugando</button></form></dialog>
 <noscript>Este juego necesita JavaScript.</noscript>
-<script src="juego.js?v=3bfa5e7cb5"></script>
+<script src="juego.js?v=cfa05510e5"></script>
 </body>
 </html>
