@@ -1,5 +1,5 @@
 // Guarda la pagina y el juego para abrirlos sin internet. Con conexion manda siempre la version de la red; la copia es de una sola version completa.
-const V='cd68a2bc0a', C='dise-3d-'+V, F=['./','juego.html','pagina.js?v='+V,'juego.js?v='+V,'modelo.bin.gz?v='+V,'deporte.bin.gz?v='+V,'urbano.bin.gz?v='+V,'manifest.webmanifest','icono-192.png','icono-512.png'];
+const V='1b20e9e950', C='dise-3d-'+V, F=['./','juego.html','pagina.js?v='+V,'juego.js?v='+V,'modelo.bin.gz?v='+V,'deporte.bin.gz?v='+V,'urbano.bin.gz?v='+V,'manifest.webmanifest','icono-192.png','icono-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{
   // la pagina debe ser de esta misma version (GitHub puede tardar en repartirla); si no, falla y el navegador lo reintenta otro dia
   for(const u of ['./','juego.html']){const r=await fetch(u,{cache:'reload'}); if(!r.ok||!(await r.clone().text()).includes('?v='+V))throw Error('version'); await c.put(u,r)}
