@@ -124,6 +124,7 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
  #poses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;transform:none;border-radius:0;bottom:0;gap:2px;padding:6px max(4px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
  #poses button{padding:0 2px;font-size:clamp(12px,3.7vw,16px);line-height:1.1;white-space:normal}
 }
+@media (min-width:761px) and (max-width:1440px){#poses button{padding:0 clamp(5px,.75vw,13px);font-size:clamp(13px,1.12vw,16px)}}   /* que quepan los catorce botones */
 @media (max-height:460px){  /* celular acostado */
  #vistas button,#gestos button{min-height:38px}
  #vistas,#gestos{top:58px;transform:none;gap:0}
@@ -145,13 +146,13 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 <div id="carga" role="status"><i><span id="barra"></span></i><span id="estado">Cargando</span><button id="otra" hidden>Reintentar</button></div>
 <nav class="barra" id="vistas" aria-label="Vistas"><button data-v="frente">Frente</button><button data-v="lado">Lado</button><button data-v="espalda">Espalda</button><button data-v="cara">Cara</button><button class="solo" data-v="manos">Manos</button><button class="solo" data-v="pies">Pies</button><button id="gira" aria-pressed="false">Girar</button></nav>
 <nav class="barra" id="gestos" aria-label="Gestos de la cara"><button data-g="">Seria</button><button data-g="Sonrisa">Sonreír</button><button data-g="Enojo">Enojarse</button><button data-g="Sorpresa">Sorprenderse</button></nav>
-<nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button><button data-a="Ejercicio">Ejercicio</button><button data-a="Dedos">Mover dedos</button></nav>
+<nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Bailar">Bailar</button><button data-a="Aplaudir">Aplaudir</button><button data-a="Beso">Beso</button><button data-a="Estirar">Estirarse</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button><button data-a="Ejercicio">Ejercicio</button><button data-a="Dedos">Mover dedos</button></nav>
 <div id="extras"><a href="juego.html">Jugar</a><button id="deporte" hidden aria-pressed="false">Ropa deportiva</button><button id="agua" hidden aria-pressed="false">Agua</button><button id="sonido" hidden></button><button id="instalar" hidden>Instalar</button></div>
 <dialog id="como" aria-labelledby="como-t"><h2 id="como-t">Instalar en tu iPhone o iPad</h2><p>Toca el botón Compartir del navegador y elige «Añadir a pantalla de inicio».</p><form method="dialog"><button>Entendido</button></form></dialog>
 <button id="acceso" hidden aria-label="Acceso de desarrollador" title="Acceso de desarrollador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-<p id="version">Versión 50</p>
+<p id="version">Versión 51</p>
 <p id="pista">Arrastra para girarla. Tócala y verás.</p>
 <noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
-<script src="pagina.js?v=efb0ba8304"></script>
+<script src="pagina.js?v=61308a2d59"></script>
 </body>
 </html>
