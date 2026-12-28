@@ -67,6 +67,13 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 #extras #sonido{position:absolute;top:0;right:84px;width:44px;padding:0;display:grid;place-items:center}
 #version{position:fixed;left:calc(max(20px,env(safe-area-inset-left)) + 48px);top:max(16px,env(safe-area-inset-top));margin:0;font-size:14px;line-height:44px;white-space:nowrap;pointer-events:none;visibility:hidden}
 .listo #version{visibility:visible}
+#color{width:44px;padding:0!important;display:grid;place-items:center}
+#color[hidden],#paleta[hidden]{display:none}
+#color i,#paleta i{display:block;width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 2px var(--claro),0 0 0 3px #15251d55}
+#paleta{position:absolute;z-index:3;display:flex;gap:2px;padding:4px;border-radius:10px;background:var(--claro);box-shadow:0 2px 14px #15251d33}
+#paleta button{border:0!important;width:44px;min-height:44px;padding:0!important;display:grid;place-items:center;background:none!important}
+#paleta button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--claro),0 0 0 5px var(--pelo)}
+#paleta{top:52px;right:0}
 #como{border:0;border-radius:10px;padding:22px;max-width:min(340px,90vw);background:var(--claro);color:var(--tinta)}
 #como::backdrop{background:#15251d80}
 #como h2{margin:0;font-size:17px}
@@ -99,7 +106,8 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 @media (min-width:761px){body:has(#dev) #gestos{left:330px}}
 @media (min-width:761px) and (min-height:680px){body:has(#dev) #gestos{left:max(20px,env(safe-area-inset-left));top:405px;transform:none}}
 #dev{max-height:calc(100vh - 32px);overflow-y:auto}
-@media (min-width:761px) and (min-height:461px){#extras #camara{position:absolute;top:0;right:136px}}
+@media (min-width:761px) and (min-height:461px){#extras #camara{position:absolute;top:0;right:188px}#extras #color{position:absolute;top:0;right:136px}#paleta{top:-4px;right:268px}}
+@media (min-width:761px) and (max-width:1000px){#pista{top:66px}}
 @media (max-width:760px) and (min-height:461px){
  h1{font-size:23vw;gap:0;justify-content:space-between;align-items:flex-start;padding:max(13vh,112px) 3vw 0}
  #vistas{top:max(10px,env(safe-area-inset-top));right:0;left:0;transform:none;flex-direction:row;justify-content:center;gap:0}
@@ -119,6 +127,8 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
  #dev.plegado h2 button{font-size:13px}
  body:has(#dev) #version{left:18px;top:calc(110px + max(10px,env(safe-area-inset-top)))}
  #instalar{position:fixed;right:58px;top:calc(56px + max(10px,env(safe-area-inset-top)))}
+ #extras #color{position:fixed;right:8px;top:calc(108px + max(10px,env(safe-area-inset-top)))}
+ #paleta{position:fixed;flex-direction:column;top:calc(104px + max(10px,env(safe-area-inset-top)));right:58px}
  #extras #sonido{position:fixed;right:8px;top:calc(56px + max(10px,env(safe-area-inset-top)));padding:0}
  #version{left:54px;top:calc(56px + max(10px,env(safe-area-inset-top)))}
  #pista{top:auto;bottom:calc(290px + max(8px,env(safe-area-inset-bottom)));left:auto;right:10px;transform:none;width:min(116px,31vw);padding:0;background:none;font-size:14px;white-space:normal;text-align:right}
@@ -135,6 +145,7 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
  #extras{top:8px;flex-direction:row-reverse;gap:6px}
  #extras button,#extras a{padding:0 9px;font-size:14px}
  #extras #sonido{position:static;width:40px;padding:0}
+ #extras #color{width:40px}
  #acceso,#version{top:8px}
  #dev{top:8px;max-height:calc(100vh - 78px)}
  #pista{display:none}
@@ -154,6 +165,8 @@ body.foto #version{left:max(14px,env(safe-area-inset-left));top:max(2px,env(safe
 .grupo button{min-height:38px;padding:0 12px;font-size:15px;background:#124a351a}
 .grupo button:hover{background:#124a3533}
 .grupo button[aria-pressed=true]{background:var(--pelo);color:var(--claro)}
+.grupo[data-t=color] button{display:inline-flex;align-items:center;gap:8px;padding-left:8px}
+.grupo i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--claro)}
 .grupo[data-t=fondo]>div{display:grid;grid-template-columns:repeat(3,1fr)}
 .grupo[data-t=fondo] button{padding:4px 4px 5px;font-size:13px}
 .grupo canvas{width:100%;aspect-ratio:4/3;border-radius:4px;margin-bottom:3px;cursor:inherit;background:repeating-conic-gradient(#b9beb3 0 25%,#f3f5ee 0 50%) 0 0/16px 16px}
@@ -171,7 +184,7 @@ body.foto #version{left:max(14px,env(safe-area-inset-left));top:max(2px,env(safe
 @media (orientation:portrait){
  #mando{top:auto;left:0;width:auto;padding:0}
  #pestanas{display:flex;justify-content:center;padding:4px 4px 0}
- #pestanas button{flex:0 1 96px;padding:0;font-size:clamp(13px,3.9vw,16px);border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+ #pestanas button{flex:0 1 auto;padding:0 clamp(4px,1.5vw,12px);font-size:clamp(12px,3.6vw,16px);border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
  #pestanas button[aria-pressed=true]{border-color:var(--venda);font-weight:700}
  #opciones{flex:none;height:104px;padding:0;overflow:hidden;display:block}
  .grupo{display:none}
@@ -198,14 +211,14 @@ body.foto #version{left:max(14px,env(safe-area-inset-left));top:max(2px,env(safe
 <nav class="barra" id="vistas" aria-label="Vistas"><button data-v="frente">Frente</button><button data-v="lado">Lado</button><button data-v="espalda">Espalda</button><button data-v="cara">Cara</button><button class="solo" data-v="manos">Manos</button><button class="solo" data-v="pies">Pies</button><button id="gira" aria-pressed="false">Girar</button></nav>
 <nav class="barra" id="gestos" aria-label="Gestos de la cara"><button data-g="">Seria</button><button data-g="Sonrisa">Sonreír</button><button data-g="Enojo">Enojarse</button><button data-g="Sorpresa">Sorprenderse</button></nav>
 <nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Bailar">Bailar</button><button data-a="Aplaudir">Aplaudir</button><button data-a="Beso">Beso</button><button data-a="Estirar">Estirarse</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button><button data-a="Ejercicio">Ejercicio</button><button data-a="Dedos">Mover dedos</button></nav>
-<div id="extras"><a href="juego.html">Jugar</a><button id="camara" hidden>Foto</button><button id="deporte" hidden aria-pressed="false">Ropa deportiva</button><button id="agua" hidden aria-pressed="false">Agua</button><button id="sonido" hidden></button><button id="instalar" hidden>Instalar</button></div>
+<div id="extras"><a href="juego.html">Jugar</a><button id="camara" hidden>Foto</button><button id="color" hidden></button><button id="deporte" hidden aria-pressed="false">Ropa deportiva</button><button id="agua" hidden aria-pressed="false">Agua</button><button id="sonido" hidden></button><button id="instalar" hidden>Instalar</button></div>
 <dialog id="como" aria-labelledby="como-t"><h2 id="como-t">Instalar en tu iPhone o iPad</h2><p>Toca el botón Compartir del navegador y elige «Añadir a pantalla de inicio».</p><form method="dialog"><button>Entendido</button></form></dialog>
 <button id="acceso" hidden aria-label="Acceso de desarrollador" title="Acceso de desarrollador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
 <section id="foto" aria-label="Modo foto" hidden><div id="mando"><div id="pestanas"></div><div id="opciones"></div><p id="fallo" role="alert" hidden>No se pudo crear la foto. Inténtalo otra vez.</p><div id="hacer"><button id="sale">Salir</button><button id="toma">Tomar foto</button><button id="pausa" aria-pressed="false">Pausar</button></div></div></section>
 <dialog id="lista" aria-label="Tu foto"><img alt="Foto de Dise"><form method="dialog" class="botones"><a id="guarda" href="#">Guardar</a><button type="button" id="comparte" hidden>Compartir</button><button>Tomar otra</button></form></dialog>
-<p id="version">Versión 52</p>
+<p id="version">Versión 53</p>
 <p id="pista">Arrastra para girarla. Tócala y verás.</p>
 <noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
-<script src="pagina.js?v=6c4f9d5d84"></script>
+<script src="pagina.js?v=9889c85cb0"></script>
 </body>
 </html>
