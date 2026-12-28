@@ -99,6 +99,7 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 @media (min-width:761px){body:has(#dev) #gestos{left:330px}}
 @media (min-width:761px) and (min-height:680px){body:has(#dev) #gestos{left:max(20px,env(safe-area-inset-left));top:405px;transform:none}}
 #dev{max-height:calc(100vh - 32px);overflow-y:auto}
+@media (min-width:761px) and (min-height:461px){#extras #camara{position:absolute;top:0;right:136px}}
 @media (max-width:760px) and (min-height:461px){
  h1{font-size:23vw;gap:0;justify-content:space-between;align-items:flex-start;padding:max(13vh,112px) 3vw 0}
  #vistas{top:max(10px,env(safe-area-inset-top));right:0;left:0;transform:none;flex-direction:row;justify-content:center;gap:0}
@@ -124,6 +125,7 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
  #poses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;transform:none;border-radius:0;bottom:0;gap:2px;padding:6px max(4px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
  #poses button{padding:0 2px;font-size:clamp(12px,3.7vw,16px);line-height:1.1;white-space:normal}
 }
+@media (max-width:345px) and (min-height:461px){#extras{gap:4px}#extras button,#extras a{padding:0 9px}}
 @media (min-width:761px) and (max-width:1440px){#poses button{padding:0 clamp(5px,.75vw,13px);font-size:clamp(13px,1.12vw,16px)}}   /* que quepan los catorce botones */
 @media (max-height:460px){  /* celular acostado */
  #vistas button,#gestos button{min-height:38px}
@@ -137,6 +139,55 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
  #dev{top:8px;max-height:calc(100vh - 78px)}
  #pista{display:none}
 }
+/* modo foto */
+.foto{background:var(--tinta)}
+.foto h1,.foto #vistas,.foto #gestos,.foto #poses,.foto #extras,.foto #acceso,.foto #pista,.foto #dev{display:none}
+body.foto #version{left:max(14px,env(safe-area-inset-left));top:max(2px,env(safe-area-inset-top));color:var(--claro)}
+#fondo{position:absolute;inset:0;width:100%;height:100%}
+#escena canvas:not(#fondo){position:relative}
+.nada{background:repeating-conic-gradient(#c9cdc4 0 25%,#e6e9e0 0 50%) 0 0/24px 24px}
+#mando{position:fixed;right:0;top:0;bottom:0;width:304px;display:flex;flex-direction:column;background:var(--claro);padding-right:env(safe-area-inset-right)}
+#pestanas{display:none}
+#opciones{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 4px;display:flex;flex-direction:column;gap:14px}
+.grupo h3{margin:0 0 6px;font-size:15px;font-weight:700}
+.grupo>div{display:flex;flex-wrap:wrap;gap:6px}
+.grupo button{min-height:38px;padding:0 12px;font-size:15px;background:#124a351a}
+.grupo button:hover{background:#124a3533}
+.grupo button[aria-pressed=true]{background:var(--pelo);color:var(--claro)}
+.grupo[data-t=fondo]>div{display:grid;grid-template-columns:repeat(3,1fr)}
+.grupo[data-t=fondo] button{padding:4px 4px 5px;font-size:13px}
+.grupo canvas{width:100%;aspect-ratio:4/3;border-radius:4px;margin-bottom:3px;cursor:inherit;background:repeating-conic-gradient(#b9beb3 0 25%,#f3f5ee 0 50%) 0 0/16px 16px}
+#hacer{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px max(14px,env(safe-area-inset-bottom))}
+#hacer button{background:#124a351a}
+#hacer #toma{grid-column:1/-1;order:-1;min-height:52px;background:var(--venda);color:#fff;font-weight:700}
+#hacer #toma:disabled{opacity:.6}
+#fallo{margin:0;padding:0 14px;font-size:14px;color:var(--venda)}
+#lista{border:0;border-radius:10px;padding:16px;max-width:92vw;background:var(--claro);color:var(--tinta)}
+#lista::backdrop{background:#15251dcc}
+#lista img{display:block;max-width:100%;max-height:calc(100dvh - 150px);margin:0 auto 14px}
+#lista .botones{justify-content:center}
+#lista .botones a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--venda);color:#fff;font-weight:700;text-decoration:none}
+#lista a:focus-visible{outline:3px solid var(--pelo);outline-offset:2px}
+@media (orientation:portrait){
+ #mando{top:auto;left:0;width:auto;padding:0}
+ #pestanas{display:flex;justify-content:center;padding:4px 4px 0}
+ #pestanas button{flex:0 1 96px;padding:0;font-size:clamp(13px,3.9vw,16px);border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+ #pestanas button[aria-pressed=true]{border-color:var(--venda);font-weight:700}
+ #opciones{flex:none;height:104px;padding:0;overflow:hidden;display:block}
+ .grupo{display:none}
+ .grupo.abierto{display:block}
+ .grupo h3{display:none}
+ .grupo>div,.grupo[data-t=fondo]>div{display:flex;flex-wrap:nowrap;align-items:center;height:104px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+ .grupo>div>button{flex:none;min-height:44px}
+ .grupo>div>button:first-child{margin-left:auto}
+ .grupo>div>button:last-child{margin-right:auto}
+ .grupo[data-t=fondo] button{width:84px}
+ #hacer{grid-template-columns:1fr 1.6fr 1fr;padding:6px 10px max(10px,env(safe-area-inset-bottom))}
+ #hacer button{padding:0 8px}
+ #hacer #toma{grid-column:auto;order:0}
+ #hacer #pausa{order:1}
+}
+@media (max-height:460px) and (orientation:landscape){#mando{width:270px}#opciones{padding-top:10px}#hacer{padding:6px 14px 8px}#hacer #toma{min-height:44px}}
 @media (prefers-reduced-motion:reduce){#escena,#pista,:root{transition:none}}
 </style>
 </head>
@@ -147,12 +198,14 @@ body:not(.dedos) .solo,.dedos #agua{display:none}
 <nav class="barra" id="vistas" aria-label="Vistas"><button data-v="frente">Frente</button><button data-v="lado">Lado</button><button data-v="espalda">Espalda</button><button data-v="cara">Cara</button><button class="solo" data-v="manos">Manos</button><button class="solo" data-v="pies">Pies</button><button id="gira" aria-pressed="false">Girar</button></nav>
 <nav class="barra" id="gestos" aria-label="Gestos de la cara"><button data-g="">Seria</button><button data-g="Sonrisa">Sonreír</button><button data-g="Enojo">Enojarse</button><button data-g="Sorpresa">Sorprenderse</button></nav>
 <nav class="barra" id="poses" aria-label="Animaciones"><button data-a="Reposo">Reposo</button><button data-a="Lamina">Posar</button><button data-a="Saludo">Saludar</button><button data-a="Bailar">Bailar</button><button data-a="Aplaudir">Aplaudir</button><button data-a="Beso">Beso</button><button data-a="Estirar">Estirarse</button><button data-a="Caminar">Caminar</button><button data-a="Correr">Correr</button><button data-a="Saltar">Saltar</button><button data-a="Agachada">Agacharse</button><button data-a="Sentarse">Sentarse</button><button data-a="Ejercicio">Ejercicio</button><button data-a="Dedos">Mover dedos</button></nav>
-<div id="extras"><a href="juego.html">Jugar</a><button id="deporte" hidden aria-pressed="false">Ropa deportiva</button><button id="agua" hidden aria-pressed="false">Agua</button><button id="sonido" hidden></button><button id="instalar" hidden>Instalar</button></div>
+<div id="extras"><a href="juego.html">Jugar</a><button id="camara" hidden>Foto</button><button id="deporte" hidden aria-pressed="false">Ropa deportiva</button><button id="agua" hidden aria-pressed="false">Agua</button><button id="sonido" hidden></button><button id="instalar" hidden>Instalar</button></div>
 <dialog id="como" aria-labelledby="como-t"><h2 id="como-t">Instalar en tu iPhone o iPad</h2><p>Toca el botón Compartir del navegador y elige «Añadir a pantalla de inicio».</p><form method="dialog"><button>Entendido</button></form></dialog>
 <button id="acceso" hidden aria-label="Acceso de desarrollador" title="Acceso de desarrollador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
-<p id="version">Versión 51</p>
+<section id="foto" aria-label="Modo foto" hidden><div id="mando"><div id="pestanas"></div><div id="opciones"></div><p id="fallo" role="alert" hidden>No se pudo crear la foto. Inténtalo otra vez.</p><div id="hacer"><button id="sale">Salir</button><button id="toma">Tomar foto</button><button id="pausa" aria-pressed="false">Pausar</button></div></div></section>
+<dialog id="lista" aria-label="Tu foto"><img alt="Foto de Dise"><form method="dialog" class="botones"><a id="guarda" href="#">Guardar</a><button type="button" id="comparte" hidden>Compartir</button><button>Tomar otra</button></form></dialog>
+<p id="version">Versión 52</p>
 <p id="pista">Arrastra para girarla. Tócala y verás.</p>
 <noscript>Esta página necesita JavaScript para mostrar el modelo 3D.</noscript>
-<script src="pagina.js?v=61308a2d59"></script>
+<script src="pagina.js?v=6c4f9d5d84"></script>
 </body>
 </html>
