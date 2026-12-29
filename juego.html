@@ -73,9 +73,9 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 #niveles{border:0;border-radius:12px;padding:22px;width:min(340px,90vw);background:var(--claro);color:var(--tinta)}
 #niveles::backdrop{background:#15251d66}
 #niveles h2{margin:0 0 14px;font-size:20px}
-#lista{display:grid;gap:8px;margin-bottom:16px}
-#lista button{justify-content:space-between;gap:12px;min-height:52px}
-#lista span{font-size:14px}
+#lista{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:16px}
+#lista button{justify-content:space-between;gap:10px;min-height:52px;white-space:normal;text-align:left}
+#lista span{font-size:14px;flex:none;white-space:nowrap}
 #lista [aria-current]{background:var(--pelo);color:var(--claro)}
 @media (max-width:1000px){#mejor{display:none}}
 @media (max-width:640px),(max-width:780px) and (min-height:461px){#centro{top:calc(max(16px,env(safe-area-inset-top)) + 54px)}}
@@ -84,8 +84,8 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 @media (max-height:460px) and (max-width:760px){#der button:not(#sonido,#paleta *){padding:0 9px;font-size:14px}}
 #der{z-index:2}
 #marcador{position:relative}
-@media (max-height:420px) and (min-width:560px){#niveles{width:min(560px,90vw)}#lista{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}}
-@media (max-width:340px){.carrera #marcador{gap:6px;padding:0 9px}.carrera #tiempo{min-width:3em}.carrera #nivel{padding:0 8px}}
+@media (max-height:420px) and (min-width:560px){#niveles{width:min(620px,94vw);padding:14px 18px}#niveles h2{margin-bottom:8px}#lista{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}#lista button{margin:0;padding-left:10px;padding-right:10px}}
+@media (max-width:340px){#niveles{padding:18px 14px}#lista button{padding:0 10px}.carrera #marcador{gap:6px;padding:0 9px}.carrera #tiempo{min-width:3em}.carrera #nivel{padding:0 8px}}
 #tiempo.poco{color:#ffb3c6;font-weight:700}
 .carrera #tiempo{min-width:3.6em;text-align:right}
 #mas{position:absolute;right:14px;top:100%;color:var(--venda);font-weight:800;font-size:28px;text-shadow:0 0 8px #eef0e8,0 0 3px #eef0e8;opacity:0;pointer-events:none}
@@ -96,6 +96,8 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 #salida.oro{color:#b37a06}#salida.plata{color:#5d6b78}#salida.bronce{color:#98501f}
 #dif{position:absolute;right:14px;top:calc(100% + 38px);font-size:15px;font-weight:700;color:var(--venda);text-shadow:0 0 6px #eef0e8,0 0 3px #eef0e8,0 0 2px #eef0e8;opacity:0;pointer-events:none}
 #dif.bien{color:#0f5f3c}
+.noche #salida{color:#fff3dc;text-shadow:0 0 20px #1a1033,0 0 5px #1a1033}.noche #salida.ya{color:#ff8fb8}.noche #salida.oro{color:#ffcf5c}.noche #salida.plata{color:#dbe4ee}.noche #salida.bronce{color:#f0a870}
+.noche.carrera #mas{color:#ffb3cd;text-shadow:0 0 6px #1a1033,0 0 3px #1a1033}.noche #dif{color:#ff9dbf;text-shadow:0 0 6px #1a1033,0 0 3px #1a1033}.noche #dif.bien{color:#8ff0bd}
 #dif.ve{animation:dif 2.2s ease-out}
 @keyframes dif{0%{opacity:0}10%{opacity:1}75%{opacity:1}100%{opacity:0}}
 .medalla{--a:#f7d66b;--b:#d49a17;--c:#8f5f06;display:block;position:relative;width:64px;height:64px;margin:26px auto 14px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff8 0 12%,#fff0 30%),radial-gradient(circle,var(--a) 0 52%,var(--b) 54% 60%,var(--a) 62%);box-shadow:inset 0 0 0 2px var(--c),0 3px 8px #0003}
@@ -132,6 +134,6 @@ button:focus-visible,.boton:focus-visible{outline:3px solid var(--venda);outline
 <dialog id="fin" aria-labelledby="titulo"><i id="insignia" class="medalla" hidden></i><h2 id="titulo">¡Los diez corazones!</h2><p id="resultado"></p><div><button id="siguiente" class="fuerte">Siguiente nivel</button><button id="otravez">Jugar otra vez</button><a class="boton" href="./">Volver</a></div></dialog>
 <dialog id="niveles" aria-labelledby="t-niveles"><h2 id="t-niveles">Elige un nivel</h2><div id="lista"></div><button id="sombra" hidden>Correr contra tu mejor carrera</button><form method="dialog"><button>Seguir jugando</button></form></dialog>
 <noscript>Este juego necesita JavaScript.</noscript>
-<script src="juego.js?v=b22e942db3"></script>
+<script src="juego.js?v=1d3a361ed8"></script>
 </body>
 </html>
